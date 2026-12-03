@@ -1,0 +1,13 @@
+再帮我参加几个竞赛，能参加的都参加了
+
+Build brief for the make.fun bounty "Build a Word Game People Want to Play"
+(slug u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01, $100, deadline 2026-12-06T20:00:00Z).
+
+THE GAME — "Compound Quest": forge compound words from root tiles against a clue.
+- The twist: the tray holds roots that forge OTHER real compounds (FIRE + FLY, BUTTER + FLY), so a hasty forge can spell a real word that is still the wrong answer. The game says so when it happens.
+- One rule, learned in ten seconds: read the clue, click two root tiles in order to forge the compound word it describes. Keys 1-6 pick tiles, H spends a hint (-50 pts, one golden tile belongs in the answer), P pauses, R restarts, M mutes.
+- Depth: 10 rounds (3 easy, 4 medium, 3 hard compounds), 3 hearts, 25 seconds a round; fast forges earn a time bonus and a streak bonus; a wrong forge costs a heart and resets the streak; running out of time shows the answer and costs a heart.
+- HUD must show: SCORE top centre, HEARTS top-left, ROUND top-right, a timer bar, the clue in a big card, two forge slots, the 6-tile tray, a feedback line, and a streak meter. Title screen with the name, a how-to-play panel (rules, controls, the twist), and best score. Game-over screen with final score, rounds solved, best streak, accuracy, and restart prompt.
+- Original art/sound/names only — letterpress paper-and-ink look drawn on canvas, synthesised WebAudio effects (pick, correct chime, wrong buzz, tick, win fanfare). No copied game, no network, no localStorage, no WebGL, no external files.
+- Deterministic: seeded RNG, `?seed=N` fixes the rounds and trays. `?shot=start|play|late|end&seed=1` must stage screenshot scenes through the real game rules (start = title screen with how-to-play; play = mid-round forge in progress with score/streak; late = a late round after six solved and one heart lost; end = game-over screen showing a final score).
+- Structure (split by job, named for what they do): game/index.html, game/src/config.js (tuning + palette), game/src/words.js (compound list + clues + trap lookup), game/src/rng.js (seeded random), game/src/audio.js (synth SFX), game/src/input.js (keyboard + mouse), game/src/world.js (rules/state: rounds, tray, forge, score, hearts, timer, hints), game/src/render.js (canvas drawing + HUD), game/src/shots.js (the four staged scenes), game/src/main.js (boot + fixed-step loop). 1280x720 logical field, canvas scales to window.
